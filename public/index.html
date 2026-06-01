@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>InkSpace | Share Your Thoughts</title>
+  <!-- SEO Meta Tags -->
+  <meta name="description" content="InkSpace is a modern blogging platform to share your thoughts, stories, and connect with a passionate community.">
+  
+  <!-- Fonts & Icons -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <!-- Header & Navigation -->
+  <header class="app-header">
+    <div class="container header-container">
+      <a href="#" id="nav-logo" class="logo">
+        <span class="logo-dot"></span> InkSpace
+      </a>
+      
+      <nav class="main-nav">
+        <button id="nav-home" class="nav-link active">
+          <i data-lucide="home"></i> Home
+        </button>
+        <button id="nav-write" class="btn btn-primary auth-only hidden">
+          <i data-lucide="pen-square"></i> New Post
+        </button>
+        <div id="nav-auth-buttons" class="auth-buttons">
+          <button id="btn-login-modal" class="btn btn-outline">Login</button>
+          <button id="btn-register-modal" class="btn btn-solid">Sign Up</button>
+        </div>
+        <div id="nav-user-menu" class="user-menu hidden">
+          <span id="user-greeting" class="user-greeting">Hi, User</span>
+          <button id="btn-logout" class="btn btn-outline btn-sm">
+            <i data-lucide="log-out"></i> Logout
+          </button>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main Workspace -->
+  <main class="app-main">
+    <div class="container">
+      
+      <!-- Home / Posts Grid View -->
+      <section id="view-home" class="app-view">
+        <div class="hero-section">
+          <h1 class="hero-title">Discover stories, thinking, and expertise from writers on any topic.</h1>
+          <p class="hero-subtitle">Welcome to InkSpace, a space where ideas grow and trigger conversations. Read, write, and engage with the community.</p>
+          <div class="hero-actions">
+            <button id="hero-get-started" class="btn btn-solid btn-lg">Get Started</button>
+          </div>
+        </div>
+        
+        <div class="posts-section-header">
+          <h2 class="section-title">Latest Articles</h2>
+          <div class="search-bar">
+            <i data-lucide="search" class="search-icon"></i>
+            <input type="text" id="post-search" placeholder="Search articles...">
+          </div>
+        </div>
+        
+        <div id="posts-grid" class="posts-grid">
+          <!-- Posts will be dynamically injected here -->
+          <div class="loader-container">
+            <div class="loader"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Post Details View -->
+      <section id="view-post-details" class="app-view hidden">
+        <button id="btn-back-home" class="btn-back">
+          <i data-lucide="arrow-left"></i> Back to articles
+        </button>
+        
+        <article class="full-post">
+          <header class="post-header">
+            <div class="post-tags-stub">
+              <span class="tag">Community Write</span>
+            </div>
+            <h1 id="post-detail-title" class="post-detail-title">Post Title</h1>
+            
+            <div class="post-meta-detailed">
+              <div class="author-avatar-big" id="post-detail-avatar">I</div>
+              <div class="meta-details">
+                <span class="author-name" id="post-detail-author">Author Name</span>
+                <div class="meta-sub">
+                  <span id="post-detail-date">Published Date</span>
+                  <span class="dot-separator">•</span>
+                  <span id="post-detail-read-time">5 min read</span>
+                </div>
+              </div>
+              
+              <!-- Author Controls (Edit/Delete) -->
+              <div id="post-author-controls" class="post-author-controls hidden">
+                <button id="btn-edit-post" class="btn btn-outline btn-sm">
+                  <i data-lucide="edit-3"></i> Edit
+                </button>
+                <button id="btn-delete-post" class="btn btn-danger btn-sm">
+                  <i data-lucide="trash-2"></i> Delete
+                </button>
+              </div>
+            </div>
+          </header>
+          
+          <div id="post-detail-content" class="post-detail-content">
+            <!-- Content will be dynamically injected here -->
+          </div>
+        </article>
+
+        <!-- Comments Section -->
+        <section class="comments-section">
+          <div class="comments-header">
+            <h3>Comments (<span id="comments-count">0</span>)</h3>
+          </div>
+          
+          <!-- New Comment Box -->
+          <div id="comment-form-container" class="comment-form-container">
+            <!-- If logged in -->
+            <form id="comment-form" class="comment-form hidden">
+              <textarea id="comment-textarea" placeholder="Add to the discussion..." required></textarea>
+              <div class="form-actions">
+                <button type="submit" class="btn btn-solid btn-sm">Post Comment</button>
+              </div>
+            </form>
+            
+            <!-- If logged out -->
+            <div id="comment-login-prompt" class="comment-login-prompt">
+              <p>Want to join the conversation? <a href="#" id="link-comment-login">Log in</a> or <a href="#" id="link-comment-register">create an account</a> to comment.</p>
+            </div>
+          </div>
+
+          <!-- Comments List -->
+          <div id="comments-list" class="comments-list">
+            <!-- Comments will be dynamically injected here -->
+          </div>
+        </section>
+      </section>
+
+      <!-- Create/Edit Post View -->
+      <section id="view-editor" class="app-view hidden">
+        <div class="editor-header">
+          <h2 id="editor-view-title">Draft a new story</h2>
+          <p class="editor-subtitle">Share your ideas with the world. You can write your post and preview it before saving.</p>
+        </div>
+        
+        <form id="post-editor-form" class="post-editor-form">
+          <input type="hidden" id="edit-post-id" value="">
+          
+          <div class="form-group">
+            <label for="post-title">Title</label>
+            <input type="text" id="post-title" placeholder="Give your post a title..." required autocomplete="off">
+          </div>
+          
+          <div class="form-group">
+            <label for="post-summary">Short Summary</label>
+            <input type="text" id="post-summary" placeholder="Write a short summary or description of your post..." autocomplete="off">
+            <span class="field-hint">Optional. If empty, a summary will be generated from the content.</span>
+          </div>
+          
+          <div class="form-group">
+            <label for="post-content">Story Content</label>
+            <textarea id="post-content" rows="15" placeholder="Tell your story... You can use paragraphs." required></textarea>
+          </div>
+          
+          <div class="editor-actions">
+            <button type="button" id="btn-editor-cancel" class="btn btn-outline">Cancel</button>
+            <button type="submit" id="btn-editor-submit" class="btn btn-solid">Publish Story</button>
+          </div>
+        </form>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- Login Modal -->
+  <div id="modal-login" class="modal-overlay hidden">
+    <div class="modal-card">
+      <button class="modal-close" id="btn-close-login">
+        <i data-lucide="x"></i>
+      </button>
+      <div class="modal-header">
+        <h2>Welcome back</h2>
+        <p>Login to write posts and participate in discussions.</p>
+      </div>
+      <form id="form-login" class="modal-form">
+        <div class="form-group">
+          <label for="login-identifier">Username or Email</label>
+          <input type="text" id="login-identifier" required placeholder="Enter username or email">
+        </div>
+        <div class="form-group">
+          <label for="login-password">Password</label>
+          <input type="password" id="login-password" required placeholder="••••••••">
+        </div>
+        <button type="submit" class="btn btn-solid btn-block">Login</button>
+      </form>
+      <div class="modal-footer">
+        <p>Don't have an account? <a href="#" id="link-to-register">Sign up</a></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Register Modal -->
+  <div id="modal-register" class="modal-overlay hidden">
+    <div class="modal-card">
+      <button class="modal-close" id="btn-close-register">
+        <i data-lucide="x"></i>
+      </button>
+      <div class="modal-header">
+        <h2>Create account</h2>
+        <p>Join InkSpace to start publishing and commenting.</p>
+      </div>
+      <form id="form-register" class="modal-form">
+        <div class="form-group">
+          <label for="register-username">Username</label>
+          <input type="text" id="register-username" required placeholder="e.g. janesmith" minlength="3">
+        </div>
+        <div class="form-group">
+          <label for="register-email">Email Address</label>
+          <input type="email" id="register-email" required placeholder="e.g. jane@example.com">
+        </div>
+        <div class="form-group">
+          <label for="register-password">Password</label>
+          <input type="password" id="register-password" required placeholder="Minimum 6 characters" minlength="6">
+        </div>
+        <button type="submit" class="btn btn-solid btn-block">Create Account</button>
+      </form>
+      <div class="modal-footer">
+        <p>Already have an account? <a href="#" id="link-to-login">Login</a></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification Container -->
+  <div id="toast-container" class="toast-container"></div>
+
+  <!-- Custom Scripts -->
+  <script src="/app.js"></script>
+</body>
+</html>
